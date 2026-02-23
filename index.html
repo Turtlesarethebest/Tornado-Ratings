@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EF-Scale Simulator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s ease;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        #tornado-image {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 5px solid #fff;
+            display: none; /* Hidden until first spin */
+        }
+
+        h1 { margin: 0; font-size: 3rem; }
+        p { font-size: 1.2rem; font-weight: bold; }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.1s, background-color 0.3s;
+        }
+
+        button:active { transform: scale(0.95); }
+        button:hover { background-color: #555; }
+
+        .stats {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="tornado-image" src="" alt="Tornado Rating">
+        <h1 id="rating-display">???</h1>
+        <p id="description">Spin to see the rating!</p>
+        <button onclick="spinTornado()">SPIN THE STORM</button>
+        
+        <div class="stats">
+            EF0: 35% | EF1: 29% | EF2: 20% | EF3: 10% | EF4: 5% | EF5: 1%
+        </div>
+    </div>
+
+    <script>
+        const ratings = [
+            { label: "EF0", chance: 35, color: "#4CAF50", img: "https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=400" },
+            { label: "EF1", chance: 64, color: "#2196F3", img: "https://images.unsplash.com/photo-1544652478-665caee0df7a?auto=format&fit=crop&w=400" },
+            { label: "EF2", chance: 84, color: "#FFEB3B", img: "https://images.unsplash.com/photo-1610337673044-720471f83677?auto=format&fit=crop&w=400" },
+            { label: "EF3", chance: 94, color: "#f44336", img: "https://images.unsplash.com/photo-1527482937486-691859ef851c?auto=format&fit=crop&w=400" },
+            { label: "EF4", chance: 99, color: "#9C27B0", img: "https://images.unsplash.com/photo-1544652478-665caee0df7a?auto=format&fit=crop&w=400" },
+            { label: "EF5", chance: 100, color: "#E91E63", img: "https://images.unsplash.com/photo-1605727285672-0275338b7a44?auto=format&fit=crop&w=400" }
+        ];
+
+        function spinTornado() {
+            const roll = Math.random() * 100;
+            let result;
+
+            for (let i = 0; i < ratings.length; i++) {
+                if (roll <= ratings[i].chance) {
+                    result = ratings[i];
+                    break;
+                }
+            }
+
+            // Update the UI
+            document.body.style.backgroundColor = result.color;
+            document.getElementById('rating-display').innerText = result.label;
+            document.getElementById('description').innerText = `You encountered an ${result.label}!`;
+            
+            const imgElement = document.getElementById('tornado-image');
+            imgElement.src = result.img;
+            imgElement.style.display = "block";
+        }
+    </script>
+</body>
+</html>
